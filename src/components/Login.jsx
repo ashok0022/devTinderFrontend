@@ -9,7 +9,7 @@ import { BASE_URL } from "../utils/constants";
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const dispatch = useDispatch();
@@ -30,7 +30,8 @@ const Login = () => {
       })
 
       .catch((error) => {
-        console.log(error);
+        console.log(error.response, "error");
+        setError(error.response.statusText);
       });
   };
 
@@ -66,6 +67,7 @@ const Login = () => {
               <span className="validator-hint hidden">Required</span>
             </label>
 
+            <p className="text-red-500 text-sm">{error}</p>
             <button
               className="btn btn-neutral mt-4"
               type="submit"
