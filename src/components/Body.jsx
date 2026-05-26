@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import NavBar from "./NavBar";
 import { Outlet, useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -18,12 +18,13 @@ const Body = () => {
       const response = await axios.get(`${BASE_URL}/profile/view`, {
         withCredentials: true,
       });
-      console.log(response.data);
-      dispatch(addUser(response.data));
+      const currentUser =
+        response.data?.data ?? response.data?.user ?? response.data;
+      dispatch(addUser(currentUser));
     } catch (error) {
-      console.log(error.response);
+      console.log(error?.response ?? error);
 
-      if (error.response.status === 401) {
+      if (error?.response?.status === 401) {
         navigate("/login");
       }
     }
@@ -33,7 +34,7 @@ const Body = () => {
     if (!user) {
       fetchUser();
     }
-  }, []);
+  }, [user]);
 
   return (
     <div>
