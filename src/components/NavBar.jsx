@@ -138,6 +138,14 @@ const NavBar = () => {
                     >
                       Connections
                     </Link>
+
+                    <Link
+                      to="/requests"
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium text-base-content hover:bg-base-200"
+                    >
+                      Requests
+                    </Link>
                     <button
                       type="button"
                       onClick={handleLogout}
