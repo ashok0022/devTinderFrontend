@@ -48,8 +48,8 @@ const NavBar = () => {
   };
 
   return (
-    <div className="overflow-visible border-b border-base-300/70 bg-base-100/95 shadow-sm backdrop-blur">
-      <div className="navbar mx-auto min-h-18 max-w-6xl overflow-visible px-4 sm:px-6 lg:px-8">
+    <div className="relative z-[500] overflow-visible border-b border-base-300/70 bg-base-100/95 shadow-sm backdrop-blur">
+      <div className="navbar relative z-[510] mx-auto min-h-18 max-w-6xl overflow-visible px-4 sm:px-6 lg:px-8">
         <div className="flex flex-1 items-center">
           <Link to="/" className="btn btn-ghost px-0 text-xl font-semibold">
             DevTinder
@@ -119,37 +119,45 @@ const NavBar = () => {
                 </button>
 
                 {isMenuOpen && (
-                  <div
-                    className="absolute right-0 top-[calc(100%+0.75rem)] z-[100] w-56 rounded-2xl border border-base-300 bg-base-100 p-2 shadow-2xl"
-                    style={{ display: "contents" }}
-                  >
+                  <div className="absolute right-0 top-[calc(100%+0.55rem)] z-[520] w-52 overflow-hidden rounded-xl border border-base-300/80 bg-base-100/98 p-1.5 shadow-2xl backdrop-blur-xl">
                     <Link
                       to="/profile"
                       onClick={() => setIsMenuOpen(false)}
-                      className="flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium text-base-content hover:bg-base-200"
+                      className="group flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-base-content transition-all hover:bg-primary/10 hover:text-primary"
                     >
-                      Profile
+                      <span>Profile</span>
+                      <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                        →
+                      </span>
                     </Link>
 
                     <Link
                       to="/connections"
                       onClick={() => setIsMenuOpen(false)}
-                      className="flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium text-base-content hover:bg-base-200"
+                      className="group flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-base-content transition-all hover:bg-primary/10 hover:text-primary"
                     >
-                      Connections
+                      <span>Connections</span>
+                      <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                        →
+                      </span>
                     </Link>
 
                     <Link
                       to="/requests"
                       onClick={() => setIsMenuOpen(false)}
-                      className="flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium text-base-content hover:bg-base-200"
+                      className="group flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-base-content transition-all hover:bg-primary/10 hover:text-primary"
                     >
-                      Requests
+                      <span>Requests</span>
+                      <span className="opacity-0 transition-opacity group-hover:opacity-100">
+                        →
+                      </span>
                     </Link>
+
+                    <div className="my-1 border-t border-base-300/60" />
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="flex w-full items-center rounded-xl px-4 py-3 text-sm font-medium text-base-content hover:bg-base-200"
+                      className="flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-error transition-all hover:bg-error/10"
                     >
                       Logout
                     </button>
