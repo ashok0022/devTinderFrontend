@@ -42,19 +42,31 @@ const Signup = () => {
   };
 
   return (
-    <div className="flex min-h-screen justify-center items-center">
-      <div className="card bg-base-300 w-96 shadow-sm">
-        <div className="card-body">
-          <h2 className="card-title w-full justify-center">Sign Up</h2>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-base-200 via-base-300 to-base-100 px-4 py-8">
+      <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 animate-pulse rounded-full bg-primary/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-8 h-72 w-72 animate-pulse rounded-full bg-secondary/20 blur-3xl" />
+
+      <div className="card w-full max-w-md border border-white/10 bg-base-200/80 shadow-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-secondary/20">
+        <div className="card-body gap-5">
+          <div className="space-y-1 text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-secondary">
+              Join devTinder
+            </p>
+            <h2 className="text-3xl font-bold text-base-content">Create Account</h2>
+            <p className="text-sm text-base-content/70">
+              Build your profile and connect with developers.
+            </p>
+          </div>
+
           <form
-            className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4"
+            className="fieldset rounded-2xl border border-base-300/80 bg-base-300/70 p-5"
             onSubmit={handleSignup}
           >
-            <fieldset className="fieldset">
-              <label className="label">First Name</label>
+            <fieldset className="fieldset gap-2">
+              <label className="label text-sm font-medium">First Name</label>
               <input
                 type="text"
-                className="input validator"
+                className="input validator w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-secondary focus:outline-none"
                 placeholder="First name"
                 required
                 value={firstName}
@@ -62,11 +74,11 @@ const Signup = () => {
               />
             </fieldset>
 
-            <fieldset className="fieldset">
-              <label className="label">Last Name</label>
+            <fieldset className="fieldset mt-3 gap-2">
+              <label className="label text-sm font-medium">Last Name</label>
               <input
                 type="text"
-                className="input validator"
+                className="input validator w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-secondary focus:outline-none"
                 placeholder="Last name"
                 required
                 value={lastName}
@@ -74,11 +86,11 @@ const Signup = () => {
               />
             </fieldset>
 
-            <fieldset className="fieldset">
-              <label className="label">Email</label>
+            <fieldset className="fieldset mt-3 gap-2">
+              <label className="label text-sm font-medium">Email</label>
               <input
                 type="email"
-                className="input validator"
+                className="input validator w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-secondary focus:outline-none"
                 placeholder="Email"
                 required
                 value={email}
@@ -86,11 +98,11 @@ const Signup = () => {
               />
             </fieldset>
 
-            <fieldset className="fieldset">
-              <label className="label">Age</label>
+            <fieldset className="fieldset mt-3 gap-2">
+              <label className="label text-sm font-medium">Age</label>
               <input
                 type="number"
-                className="input validator"
+                className="input validator w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-secondary focus:outline-none"
                 placeholder="Age"
                 required
                 min="1"
@@ -99,10 +111,10 @@ const Signup = () => {
               />
             </fieldset>
 
-            <fieldset className="fieldset">
-              <label className="label">Gender</label>
+            <fieldset className="fieldset mt-3 gap-2">
+              <label className="label text-sm font-medium">Gender</label>
               <select
-                className="select select-bordered"
+                className="select select-bordered w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-secondary focus:outline-none"
                 value={gender}
                 onChange={(e) => setGender(e.target.value)}
               >
@@ -112,11 +124,11 @@ const Signup = () => {
               </select>
             </fieldset>
 
-            <fieldset className="fieldset">
-              <label className="label">Password</label>
+            <fieldset className="fieldset mt-3 gap-2">
+              <label className="label text-sm font-medium">Password</label>
               <input
                 type="password"
-                className="input validator"
+                className="input validator w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-secondary focus:outline-none"
                 placeholder="Password"
                 required
                 value={password}
@@ -124,15 +136,21 @@ const Signup = () => {
               />
             </fieldset>
 
-            <p className="text-red-500 text-sm">{error}</p>
-            <button className="btn btn-neutral mt-4" type="submit">
+            <p className="mt-3 min-h-5 text-sm text-error">{error}</p>
+            <button
+              className="btn mt-2 w-full border-none bg-gradient-to-r from-secondary to-primary text-primary-content transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
+              type="submit"
+            >
               Sign Up
             </button>
           </form>
 
-          <p className="text-sm text-center mt-2">
+          <p className="mt-1 text-center text-sm text-base-content/80">
             Already have an account?{" "}
-            <Link to="/login" className="link link-primary">
+            <Link
+              to="/login"
+              className="font-semibold text-secondary transition duration-200 hover:text-primary"
+            >
               Login
             </Link>
           </p>

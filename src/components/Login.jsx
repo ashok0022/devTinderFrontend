@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useState } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
@@ -35,58 +34,69 @@ const Login = () => {
       });
   };
 
-  useEffect(() => {}, []);
-
   return (
-    <div className="flex justify-center items-center h-screen">
-      <div className="card bg-base-300 w-96 shadow-sm">
-        <div className="card-body">
-          <h2 className="card-title w-full justify-center">Login</h2>
-          <form className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-            <fieldset className="fieldset">
-              <label className="label">Email</label>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-base-200 via-base-300 to-base-100 px-4 py-8">
+      <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 animate-pulse rounded-full bg-primary/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-8 h-72 w-72 animate-pulse rounded-full bg-secondary/20 blur-3xl" />
+
+      <div className="card w-full max-w-md border border-white/10 bg-base-200/80 shadow-2xl backdrop-blur-xl transition duration-300 hover:-translate-y-1 hover:shadow-primary/20">
+        <div className="card-body gap-5">
+          <div className="space-y-1 text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary">
+              Welcome Back
+            </p>
+            <h2 className="text-3xl font-bold text-base-content">Login</h2>
+            <p className="text-sm text-base-content/70">
+              Continue building meaningful dev connections.
+            </p>
+          </div>
+
+          <form
+            className="fieldset rounded-2xl border border-base-300/80 bg-base-300/70 p-5"
+            onSubmit={handleLogin}
+          >
+            <fieldset className="fieldset gap-2">
+              <label className="label text-sm font-medium">Email</label>
               <input
                 type="email"
-                className="input validator"
+                className="input validator w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-primary focus:outline-none"
                 placeholder="Email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
-              <p className="validator-hint hidden">Required</p>
             </fieldset>
 
-            <label className="fieldset">
-              <span className="label">Password</span>
+            <label className="fieldset mt-3 gap-2">
+              <span className="label text-sm font-medium">Password</span>
               <input
                 type="password"
-                className="input validator"
+                className="input validator w-full border-base-100/70 bg-base-100/80 transition duration-200 focus:scale-[1.01] focus:border-primary focus:outline-none"
                 placeholder="Password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
-              <span className="validator-hint hidden">Required</span>
             </label>
 
-            <p className="text-red-500 text-sm">{error}</p>
+            <p className="mt-3 min-h-5 text-sm text-error">{error}</p>
             <button
-              className="btn btn-neutral mt-4"
+              className="btn mt-2 w-full border-none bg-gradient-to-r from-primary to-secondary text-primary-content transition duration-200 hover:-translate-y-0.5 hover:brightness-110"
               type="submit"
-              onClick={handleLogin}
             >
               Login
             </button>
           </form>
-          <p className="text-sm text-center mt-2">
+
+          <p className="mt-1 text-center text-sm text-base-content/80">
             Don&apos;t have an account?{" "}
-            <Link to="/signup" className="link link-primary">
+            <Link
+              to="/signup"
+              className="font-semibold text-primary transition duration-200 hover:text-secondary"
+            >
               Sign Up
             </Link>
           </p>
-          {/* <div className="card-actions justify-end">
-              <button className="btn btn-primary">Login</button>
-            </div> */}
         </div>
       </div>
     </div>
