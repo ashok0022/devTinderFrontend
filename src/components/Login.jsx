@@ -1,9 +1,9 @@
-import React from "react";
+import { useEffect } from "react";
 import { useState } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { BASE_URL } from "../utils/constants";
 
 const Login = () => {
@@ -34,6 +34,8 @@ const Login = () => {
         setError(error.response.statusText);
       });
   };
+
+  useEffect(() => {}, []);
 
   return (
     <div className="flex justify-center items-center h-screen">
@@ -76,6 +78,12 @@ const Login = () => {
               Login
             </button>
           </form>
+          <p className="text-sm text-center mt-2">
+            Don&apos;t have an account?{" "}
+            <Link to="/signup" className="link link-primary">
+              Sign Up
+            </Link>
+          </p>
           {/* <div className="card-actions justify-end">
               <button className="btn btn-primary">Login</button>
             </div> */}

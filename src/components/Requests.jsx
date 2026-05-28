@@ -51,14 +51,14 @@ const Requests = () => {
       await axios.post(
         `${BASE_URL}/request/review/${status}/${requestId}`,
         {},
-        { withCredentials: true }
+        { withCredentials: true },
       );
 
       dispatch(removeRequestFromReceived(requestId));
       showToast(
         status === "accepted"
           ? "Connection request accepted."
-          : "Connection request rejected."
+          : "Connection request rejected.",
       );
     } catch (reviewError) {
       console.log(reviewError);
@@ -66,7 +66,7 @@ const Requests = () => {
         reviewError?.response?.data?.message ||
           reviewError?.response?.data ||
           "Unable to update request.",
-        "error"
+        "error",
       );
     } finally {
       setReviewingRequestId(null);
@@ -78,28 +78,22 @@ const Requests = () => {
       try {
         setError("");
 
-        const response = await axios.get(
-          `${BASE_URL}/user/requests/received`,
-          {
-            withCredentials: true,
-          }
-        );
+        const response = await axios.get(`${BASE_URL}/user/requests/received`, {
+          withCredentials: true,
+        });
 
         const requestData =
-          response.data?.data ??
-          response.data?.requests ??
-          response.data ??
-          [];
+          response.data?.data ?? response.data?.requests ?? response.data ?? [];
 
         dispatch(
-          addRequestsReceived(Array.isArray(requestData) ? requestData : [])
+          addRequestsReceived(Array.isArray(requestData) ? requestData : []),
         );
       } catch (fetchError) {
         console.log(fetchError);
         setError(
           fetchError?.response?.data?.message ||
             fetchError?.response?.data ||
-            "Unable to load requests."
+            "Unable to load requests.",
         );
       }
     };
