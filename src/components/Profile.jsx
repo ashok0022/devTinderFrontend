@@ -207,7 +207,7 @@ const Profile = () => {
         </div>
 
         <div className="w-full lg:sticky lg:top-24">
-          {previewUser && <ProfileCard user={previewUser} />}
+          {previewUser && <ProfileCard user={previewUser} hideActions />}
         </div>
       </div>
     </div>

@@ -4,7 +4,7 @@ import { useDispatch } from "react-redux";
 import { BASE_URL } from "../utils/constants";
 import { removeUserFromFeed } from "../utils/feedSlice";
 
-export function ProfileCard({ user }) {
+export function ProfileCard({ user, hideActions = false }) {
   const dispatch = useDispatch();
   const [loadingStatus, setLoadingStatus] = useState(null);
   const [slideDirection, setSlideDirection] = useState(null);
@@ -75,32 +75,34 @@ export function ProfileCard({ user }) {
         <p className="min-h-10 max-h-12 overflow-hidden text-sm leading-6 text-base-content/75">
           {user?.about || "Add a short bio to introduce yourself."}
         </p>
-        <div className="card-actions mt-3 grid w-full grid-cols-2 gap-3">
-          <button
-            className="btn btn-outline btn-error btn-sm w-full rounded-xl"
-            type="button"
-            disabled={isBusy}
-            onClick={() => handleSendRequest("ignored", user?._id)}
-          >
-            {loadingStatus === "ignored" ? (
-              <span className="loading loading-spinner loading-xs" />
-            ) : (
-              "Skip"
-            )}
-          </button>
-          <button
-            className="btn btn-primary btn-sm w-full rounded-xl"
-            type="button"
-            disabled={isBusy}
-            onClick={() => handleSendRequest("interested", user?._id)}
-          >
-            {loadingStatus === "interested" ? (
-              <span className="loading loading-spinner loading-xs" />
-            ) : (
-              "Like"
-            )}
-          </button>
-        </div>
+        {!hideActions && (
+          <div className="card-actions mt-3 grid w-full grid-cols-2 gap-3">
+            <button
+              className="btn btn-outline btn-error btn-sm w-full rounded-xl"
+              type="button"
+              disabled={isBusy}
+              onClick={() => handleSendRequest("ignored", user?._id)}
+            >
+              {loadingStatus === "ignored" ? (
+                <span className="loading loading-spinner loading-xs" />
+              ) : (
+                "Skip"
+              )}
+            </button>
+            <button
+              className="btn btn-primary btn-sm w-full rounded-xl"
+              type="button"
+              disabled={isBusy}
+              onClick={() => handleSendRequest("interested", user?._id)}
+            >
+              {loadingStatus === "interested" ? (
+                <span className="loading loading-spinner loading-xs" />
+              ) : (
+                "Like"
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
