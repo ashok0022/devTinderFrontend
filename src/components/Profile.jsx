@@ -56,6 +56,7 @@ const Profile = () => {
       const payload = {
         firstName: formData.firstName ?? "",
         lastName: formData.lastName ?? "",
+        photoUrl: formData.photoUrl ?? "",
         age:
           formData.age === "" || formData.age === undefined
             ? ""
@@ -137,6 +138,20 @@ const Profile = () => {
                   value={formData.age ?? ""}
                   onChange={handleChange}
                   placeholder="Enter age"
+                  className="input input-bordered w-full"
+                />
+              </label>
+
+              <label className="form-control w-full md:col-span-2">
+                <div className="label">
+                  <span className="label-text">Photo URL</span>
+                </div>
+                <input
+                  type="url"
+                  name="photoUrl"
+                  value={formData.photoUrl ?? ""}
+                  onChange={handleChange}
+                  placeholder="Enter profile photo URL"
                   className="input input-bordered w-full"
                 />
               </label>
